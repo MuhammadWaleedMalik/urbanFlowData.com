@@ -3,16 +3,16 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { motion } from 'framer-motion';
 
 // Import language files
-import enPrivacy from '../data/text/en/privacy.json';
-import zhPrivacy from '../data/text/zh/privacy.json';
-import jaPrivacy from '../data/text/ja/privacy.json';
-import esPrivacy from '../data/text/es/privacy.json';
+import enTerms from '../data/text/en/terms.json';
+import zhTerms from '../data/text/zh/terms.json';
+import jaTerms from '../data/text/ja/terms.json';
+import esTerms from '../data/text/es/terms.json';
 
 const languageMap = {
-  en: enPrivacy,
-  zh: zhPrivacy,
-  ja: jaPrivacy,
-  es: esPrivacy,
+  en: enTerms,
+  zh: zhTerms,
+  ja: jaTerms,
+  es: esTerms,
 };
 
 interface TermsContent {
@@ -23,7 +23,7 @@ interface TermsContent {
   }>;
 }
 
-const Privacy: React.FC = () => {
+const Terms: React.FC = () => {
   const { currentLanguage } = useLanguage();
   const defaultContent = languageMap.en as TermsContent;
 
@@ -35,14 +35,12 @@ const Privacy: React.FC = () => {
   const primaryColor = '#F94E4F';
 
   return (
-    <div className="min-h-screen overflow-x-hidden py-12 px-6 lg:px-8"
-          style={{backgroundColor : "#E4E5E8"}}
-    >
-      <div className="max-w-9xl mx-auto text-left " style={{backgroundColor : "white"}}>
+    <div className="min-h-screen overflow-x-hidden bg-white py-12 px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold mb-6 text-black">
-            Privacy Policy
+            Terms of Use
           </h1>
           <p className="text-lg text-gray-600" style={{ color: primaryColor }}>
             {pageContent.lastUpdated}
@@ -81,11 +79,11 @@ const Privacy: React.FC = () => {
           <p className="text-gray-600">
             If you have any questions about these terms, please contact us at{' '}
             <a 
-              href="mailto:privacy@stib-mivb.brussels" 
+              href="mailto:livestcarriers@info.com" 
               className="font-medium hover:underline"
               style={{ color: primaryColor }}
             >
-              privacy@stib-mivb.brussels
+              opendata@stib.brussels
             </a>
           </p>
         </div>
@@ -94,4 +92,4 @@ const Privacy: React.FC = () => {
   );
 };
 
-export default Privacy;
+export default Terms;
